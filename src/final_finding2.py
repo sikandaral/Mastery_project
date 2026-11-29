@@ -9,7 +9,7 @@ Writes:
     figures/final_f2_main.png           Figure 2: (A) share of ratings on popular movies, (B-D) genre gaps vs popularity-only expectation
     figures/final_f2_depletion.png      Figure A1: top-100 movies not yet rated
     figures/final_f2_n_sensitivity.png  Figure A2: minimum-ratings threshold
-    reports/final_f2.json               every number used in the text
+    reports/final_f2.json               every number used in the text (popularity, genre, depletion, threshold, stars)
 
 Where the code comes from (all merged here so this file runs on its own):
     checkpoint2_taste.py          run_sql, users_sql, load_cohort_counts, mean_shares
@@ -18,7 +18,7 @@ Where the code comes from (all merged here so this file runs on its own):
     checkpoint3_depletion.py      load_unrated, summarize (renamed summarize_depletion), depletion figure
     checkpoint3_n_sensitivity.py  cohort_gaps (now takes the counts as an argument)
 New in this file:
-    load_pop_per_user, summarize_pop, pop_gap, accounted_share, make_main_figure, make_n_figure
+    load_pop_per_user, summarize_pop, pop_gap, accounted_share, stars_summary, make_main_figure, make_n_figure
 """
 import json
 from pathlib import Path
@@ -312,7 +312,7 @@ def summarize_depletion(df):
 
 
 # ---------------------------------------------------------------------------
-# D. Minimum-ratings sensitivity (from checkpoint3_n_sensitivity.py, cohort comparison only)
+# D. Minimum-ratings sensitivity (from checkpoint3_n_sensitivity.py, left panel only)
 # ---------------------------------------------------------------------------
 def cohort_gaps(counts):
     """Pooled early v4 minus late v3 gap (pp) in genre share for each threshold n; counts are loaded at the lowest n."""
@@ -329,6 +329,72 @@ def cohort_gaps(counts):
                     "users_late_v3": int(n.loc[late]), "users_early_v4": int(n.loc[early]),
                 })
     return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------------------
+# E. Star ratings (new: the instructor asked how stars relate to popularity and how they are distributed)
+# ---------------------------------------------------------------------------
+def stars_summary():
+    """Star ratings of the cohort users: distribution, popular vs other movies, and mean star by tenth.
+
+    Reference for stars (same idea as the genre reference, 4-group scheme only): the mean star of all ratings made in
+    the same month on movies in the same popularity group. leftover = observed gap - expected gap, with its own CI.
+    """
+    coarse = BIN_SQLS["coarse"]
+    con = duckdb.connect(str(POP_DB), read_only=True)
+    con.execute("create temp table picked as" + users_sql(MIN_RATINGS) + f""",
+strata as (
+    select p.ym, {coarse} as bin, avg(s.rating) as exp_star
+    from seqp s
+    join pop_rank p on p.movieId = s.movieId and p.ym = s.ym
+    group by 1, 2
+)
+select s.userId, s.rating, s.top100_trail as popular,
+       floor((s.ord - 1) * 10.0 / u.n)::int + 1 as tenth,
+       case when u.first_ts < epoch(timestamp '{V4}') then 'late v3' else 'early v4' end as cohort,
+       st.exp_star
+from seqp s
+join u using (userId)
+join pop_rank p on p.movieId = s.movieId and p.ym = s.ym
+join strata st on st.ym = p.ym and st.bin = {coarse}
+where u.first_ts >= epoch(timestamp '{COHORT_START}')
+  and u.first_ts <  epoch(timestamp '{COHORT_END}')
+""")
+    dist = con.execute("select cohort, rating, count(*) as c from picked group by all").fetchdf()
+    by_pop = con.execute("""select cohort, popular, avg(rating) as mean_star, count(*) as ratings
+                            from picked group by all order by 1, 2""").fetchdf()
+    ut = con.execute("""select userId, cohort, tenth, avg(rating) as star, avg(exp_star) as exp
+                        from picked group by all""").fetchdf()
+    con.close()
+
+    # Distribution of star values, and the two numbers quoted in the text
+    dist["share"] = 100 * dist["c"] / dist.groupby("cohort")["c"].transform("sum")
+    share = dist.pivot(index="cohort", columns="rating", values="share")
+    mid = (share.columns >= 3.0) & (share.columns <= 4.5)
+    prem = by_pop.pivot(index="cohort", columns="popular", values="mean_star")
+    summary = pd.DataFrame({
+        "share_3_to_4_5_pct": share.loc[:, mid].sum(axis=1),
+        "share_5_pct": share[5.0],
+        "popular_minus_other_stars": prem[1] - prem[0],
+    })
+    share.columns = [str(c) for c in share.columns]
+
+    # Mean star by tenth: observed gap, gap expected from popularity (and month) alone, and what is left over
+    ut["left"] = ut["star"] - ut["exp"]  # per-user excess over the popularity-only expectation
+    rows = []
+    for t in range(1, 11):
+        a = ut[(ut["cohort"] == "early v4") & (ut["tenth"] == t)]
+        b = ut[(ut["cohort"] == "late v3") & (ut["tenth"] == t)]
+
+        def gap_ci(col):
+            return a[col].mean() - b[col].mean(), 1.96 * np.sqrt(a[col].var(ddof=1) / len(a) + b[col].var(ddof=1) / len(b))
+
+        gap, ci = gap_ci("star")
+        exp_gap, _ = gap_ci("exp")
+        left, left_ci = gap_ci("left")
+        rows.append({"tenth": t, "late_v3": b["star"].mean(), "early_v4": a["star"].mean(), "gap": gap, "ci95": ci,
+                     "expected_gap": exp_gap, "leftover": left, "leftover_ci95": left_ci})
+    return {"distribution": share, "summary": summary, "by_popularity": by_pop, "by_tenth": pd.DataFrame(rows)}
 
 
 # ---------------------------------------------------------------------------
@@ -477,6 +543,17 @@ def main():
     print("D. Early v4 minus late v3 (pp) by minimum ratings n:")
     print(cg.round(2).to_string(index=False), "\n")
 
+    # E. Star ratings
+    stars = stars_summary()
+    print("E. Share of ratings (%) at each star value:")
+    print(stars["distribution"].round(1).to_string(), "\n")
+    print("E. Mean star on popular (1) vs other (0) movies:")
+    print(stars["by_popularity"].round(3).to_string(index=False), "\n")
+    print("E. Numbers quoted in the text (share of ratings at 3-4.5 stars and at 5 stars; popular minus other movies):")
+    print(stars["summary"].round(3).to_string(), "\n")
+    print("E. Mean star by tenth (gap = early v4 minus late v3, in stars; leftover = gap - expected_gap):")
+    print(stars["by_tenth"].round(3).to_string(index=False), "\n")
+
     make_main_figure(pop, res, ROOT / "figures/final_f2_main.png")
     make_depletion_figure(dep, ROOT / "figures/final_f2_depletion.png")
     make_n_figure(cg, ROOT / "figures/final_f2_n_sensitivity.png")
@@ -488,6 +565,12 @@ def main():
         "accounted_share_first_tenth": acc.to_dict("records"),
         "depletion": dep.to_dict("records"),
         "n_sensitivity": cg.to_dict("records"),
+        "stars": {
+            "distribution": stars["distribution"].reset_index().to_dict("records"),
+            "summary": stars["summary"].reset_index().to_dict("records"),
+            "by_popularity": stars["by_popularity"].to_dict("records"),
+            "by_tenth": stars["by_tenth"].to_dict("records"),
+        },
     }
     (ROOT / "reports/final_f2.json").write_text(json.dumps(out, indent=2, default=str))
     print("Written: figures/final_f2_*.png, reports/final_f2.json")

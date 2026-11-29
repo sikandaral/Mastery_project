@@ -1,0 +1,106 @@
+{
+  "cutoff": "2012-11-01",
+  "movies_in_ratings_21plus": 83831,
+  "movies_shared": 18042,
+  "share_of_ratings_on_shared_movies_pct": {
+    "early v4": 79.95198082986158,
+    "late v3": 87.96533741498685
+  },
+  "users_without_shared_ratings": 28,
+  "variance_kept": {
+    "all movies": 0.2366754114627838,
+    "shared movies": 0.24868376553058624
+  },
+  "decomposition": [
+    {
+      "k": 3,
+      "movie columns": "all movies",
+      "mix (pp)": 1.7883662722384945,
+      "within (pp)": 44.1405544305521,
+      "empty groups": 0,
+      "largest share difference (pp)": 28.587906590964927,
+      "smallest rise (pp)": 40.00912830348686
+    },
+    {
+      "k": 3,
+      "movie columns": "shared movies",
+      "mix (pp)": 1.153136569735723,
+      "within (pp)": 44.77578413305488,
+      "empty groups": 0,
+      "largest share difference (pp)": 17.961008486756842,
+      "smallest rise (pp)": 40.74753847504609
+    },
+    {
+      "k": 4,
+      "movie columns": "all movies",
+      "mix (pp)": 1.3573692129231412,
+      "within (pp)": 44.57155148986747,
+      "empty groups": 0,
+      "largest share difference (pp)": 33.74460861451918,
+      "smallest rise (pp)": 40.54744026588165
+    },
+    {
+      "k": 4,
+      "movie columns": "shared movies",
+      "mix (pp)": 0.45208857041459105,
+      "within (pp)": 45.47683213237601,
+      "empty groups": 0,
+      "largest share difference (pp)": 22.58925555551481,
+      "smallest rise (pp)": 39.60343041971643
+    },
+    {
+      "k": 5,
+      "movie columns": "all movies",
+      "mix (pp)": 0.6506013098515407,
+      "within (pp)": 45.27831939293907,
+      "empty groups": 0,
+      "largest share difference (pp)": 25.55453655355744,
+      "smallest rise (pp)": 38.856908598893334
+    },
+    {
+      "k": 5,
+      "movie columns": "shared movies",
+      "mix (pp)": 0.325402532182455,
+      "within (pp)": 45.60351817060814,
+      "empty groups": 0,
+      "largest share difference (pp)": 21.30697988958256,
+      "smallest rise (pp)": 39.4014762275071
+    },
+    {
+      "k": 12,
+      "movie columns": "all movies",
+      "mix (pp)": 1.0878064271004442,
+      "within (pp)": 44.84111427569016,
+      "empty groups": 0,
+      "largest share difference (pp)": 20.637831540041685,
+      "smallest rise (pp)": 37.41414141414141
+    },
+    {
+      "k": 12,
+      "movie columns": "shared movies",
+      "mix (pp)": 0.9922575713339025,
+      "within (pp)": 44.9366631314567,
+      "empty groups": 1,
+      "largest share difference (pp)": 13.10479907714201,
+      "smallest rise (pp)": 37.80924134043724
+    }
+  ],
+  "ari": [
+    {
+      "k": 3,
+      "ARI, all vs shared movies": 0.7556687638774444
+    },
+    {
+      "k": 4,
+      "ARI, all vs shared movies": 0.4841785136016369
+    },
+    {
+      "k": 5,
+      "ARI, all vs shared movies": 0.8291849421505401
+    },
+    {
+      "k": 12,
+      "ARI, all vs shared movies": 0.5281697100067203
+    }
+  ]
+}
