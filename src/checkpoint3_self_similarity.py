@@ -182,7 +182,7 @@ def similarity(early, sums, t, vecs, E, ncol, idx, d, drop):
         pair, ri = uniq // len(t["key"]), uniq % len(t["key"])
         over = lambda w: np.bincount(pair, w, n * k).reshape(n, k)
         cnt = sums["n"][dd] - over(None)
-        assert (cnt > 0).all()
+        cnt = np.maximum(cnt, 1)  # never 0 in CP3; small 4+-star windows can empty a profile (its vectors become 0)
         for m in ["popularity", "stars"]:
             out[m][c:c + CHUNK] = -np.abs(early[m][i][:, None] - (sums[m][dd] - over(t[m][ri])) / cnt)
         P = csr_matrix((np.ones(len(pair)), (pair, t["m"][ri])), shape=(n * k, ncol))  # overlapping movies per pair
