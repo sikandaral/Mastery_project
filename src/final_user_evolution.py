@@ -51,6 +51,7 @@ ALL = ["genre", "popularity", "stars", "movie space"]
 WINDOWS = [(21, 40), (41, 60), (81, 100), (141, 160)]
 PERSIST_MIN = 160
 COLORS = {"genre": "#2a78d6", "popularity": "#eb6834", "stars": "#1baf7a", "movie space": "#7b4fb5"}
+LABELS = {"genre": "genre", "popularity": "popularity", "stars": "stars", "movie space": "co-rating profile"}  # names shown in figures
 
 
 # ---------------------------------------------------------------------------
@@ -251,7 +252,7 @@ def fig1(ranks, path):
             ax.stairs(100 * h / len(r), cp3.BINS, color=colors[null], lw=2, label=labels[null])
             ax.axvline(r.mean(), color=colors[null], lw=1, ls=":")
         ax.axhline(10, color="#73726c", lw=1, ls="--")
-        ax.set_title(f"{m.capitalize()} (mean {ranks[('month + volume', m)].mean():.3f})", loc="left", fontsize=8.5)
+        ax.set_title(f"{LABELS[m].capitalize()} (mean {ranks[('month + volume', m)].mean():.3f})", loc="left", fontsize=8.5)
         ax.set_xlim(0, 1)
         ax.set_xticks([0, 0.5, 1])
         ax.set_xlabel("Self-rank", fontsize=7.5)
@@ -283,12 +284,12 @@ def fig2(res, dr, path):
     last = -1
     for m, y in sorted(ends.items(), key=lambda kv: kv[1]):  # direct labels, nudged apart so they never overlap
         y = max(y, last + 0.022)
-        a.text(x[-1] + 0.12, y, m, color="#30302e", fontsize=7, va="center")
+        a.text(x[-1] + 0.12, y, LABELS[m], color="#30302e", fontsize=7, va="center")
         last = y
     a.axhline(0.5, color="#73726c", lw=1, ls="--")
     a.text(0, 0.51, "chance", fontsize=6.5, color="#73726c")
     a.set_xticks(x, [f"{w[0]}-{w[1]}" for w in WINDOWS], fontsize=7)
-    a.set_xlim(-0.2, len(WINDOWS) + 0.5)
+    a.set_xlim(-0.2, len(WINDOWS) + 0.9)
     a.set_ylim(0.45, 0.85)
     a.set_xlabel("Later ratings compared with ratings 1-20", fontsize=7.5)
     a.set_ylabel("Mean self-rank", fontsize=8)
