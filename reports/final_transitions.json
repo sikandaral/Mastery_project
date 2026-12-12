@@ -1,0 +1,275 @@
+{
+  "k": 5,
+  "users": 21090,
+  "dropped_no_genre": 0,
+  "groups": [
+    {
+      "group": 0,
+      "top genres": "Drama 17%, Action 14%, Thriller 12%",
+      "label": "Drama, Action",
+      "users in 1-20": 6359,
+      "users in 21-40": 6630,
+      "popular share 1-20 (%)": 52.82,
+      "popular share 21-40 (%)": 46.92
+    },
+    {
+      "group": 1,
+      "top genres": "Drama 26%, Thriller 12%, Crime 12%",
+      "label": "Drama, Thriller",
+      "users in 1-20": 4272,
+      "users in 21-40": 4179,
+      "popular share 1-20 (%)": 53.86,
+      "popular share 21-40 (%)": 40.91
+    },
+    {
+      "group": 2,
+      "top genres": "Action 21%, Adventure 16%, Sci-Fi 13%",
+      "label": "Action, Adventure",
+      "users in 1-20": 4662,
+      "users in 21-40": 3533,
+      "popular share 1-20 (%)": 65.92,
+      "popular share 21-40 (%)": 43.81
+    },
+    {
+      "group": 3,
+      "top genres": "Adventure 14%, Drama 12%, Comedy 12%",
+      "label": "Adventure, Drama",
+      "users in 1-20": 3396,
+      "users in 21-40": 4170,
+      "popular share 1-20 (%)": 47.5,
+      "popular share 21-40 (%)": 40.6
+    },
+    {
+      "group": 4,
+      "top genres": "Drama 21%, Comedy 20%, Romance 13%",
+      "label": "Drama, Comedy",
+      "users in 1-20": 2401,
+      "users in 21-40": 2578,
+      "popular share 1-20 (%)": 20.8,
+      "popular share 21-40 (%)": 20.02
+    }
+  ],
+  "counts": [
+    [
+      2670,
+      1343,
+      913,
+      931,
+      502
+    ],
+    [
+      1301,
+      1882,
+      198,
+      361,
+      530
+    ],
+    [
+      1446,
+      265,
+      1838,
+      949,
+      164
+    ],
+    [
+      727,
+      207,
+      499,
+      1504,
+      459
+    ],
+    [
+      486,
+      482,
+      85,
+      425,
+      923
+    ]
+  ],
+  "row_pct": [
+    [
+      41.99,
+      21.12,
+      14.36,
+      14.64,
+      7.89
+    ],
+    [
+      30.45,
+      44.05,
+      4.63,
+      8.45,
+      12.41
+    ],
+    [
+      31.02,
+      5.68,
+      39.43,
+      20.36,
+      3.52
+    ],
+    [
+      21.41,
+      6.1,
+      14.69,
+      44.29,
+      13.52
+    ],
+    [
+      20.24,
+      20.07,
+      3.54,
+      17.7,
+      38.44
+    ]
+  ],
+  "stay_pct": 41.81,
+  "stay_late_v3_pct": 41.14,
+  "stay_early_v4_pct": 42.02,
+  "random_halves_stay_pct": {
+    "mean": 53.75,
+    "min": 53.11,
+    "max": 54.4
+  },
+  "random_halves_stay_late_v3_pct": 51.88,
+  "random_halves_stay_early_v4_pct": 54.34,
+  "stay_by_group_pct": [
+    41.99,
+    44.05,
+    39.43,
+    44.29,
+    38.44
+  ],
+  "random_halves_stay_by_group_pct": [
+    52.41,
+    54.59,
+    58.92,
+    50.35,
+    53.18
+  ],
+  "net_flow_pairs": [
+    {
+      "from": 0,
+      "to": 1,
+      "net_flow_pp": 0.199,
+      "random_low": -0.449,
+      "random_high": 0.503,
+      "outside_random": false
+    },
+    {
+      "from": 0,
+      "to": 2,
+      "net_flow_pp": -2.527,
+      "random_low": -0.318,
+      "random_high": 0.469,
+      "outside_random": true
+    },
+    {
+      "from": 0,
+      "to": 3,
+      "net_flow_pp": 0.967,
+      "random_low": -0.418,
+      "random_high": 0.277,
+      "outside_random": true
+    },
+    {
+      "from": 0,
+      "to": 4,
+      "net_flow_pp": 0.076,
+      "random_low": -0.169,
+      "random_high": 0.205,
+      "outside_random": false
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "net_flow_pp": -0.318,
+      "random_low": -0.106,
+      "random_high": 0.121,
+      "outside_random": true
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "net_flow_pp": 0.73,
+      "random_low": -0.156,
+      "random_high": 0.146,
+      "outside_random": true
+    },
+    {
+      "from": 1,
+      "to": 4,
+      "net_flow_pp": 0.228,
+      "random_low": -0.189,
+      "random_high": 0.203,
+      "outside_random": true
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "net_flow_pp": 2.134,
+      "random_low": -0.313,
+      "random_high": 0.269,
+      "outside_random": true
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "net_flow_pp": 0.375,
+      "random_low": -0.057,
+      "random_high": 0.064,
+      "outside_random": true
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "net_flow_pp": 0.161,
+      "random_low": -0.239,
+      "random_high": 0.275,
+      "outside_random": false
+    }
+  ],
+  "movers": {
+    "share_moved": 0.582,
+    "popular_share_1_20_movers": 52.311,
+    "popular_share_21_40_movers": 42.479,
+    "popular_share_1_20_stayers": 50.194,
+    "popular_share_21_40_stayers": 38.152
+  },
+  "step2": {
+    "users": 16547,
+    "stay_1_to_2_same_users_pct": 41.71,
+    "stay_2_to_3_pct": 44.34,
+    "random_halves_stay_2_to_3_pct": 54.41
+  },
+  "k_check": [
+    {
+      "k": 4,
+      "stay 1-20 -> 21-40 (%)": 49.48,
+      "random halves (%)": 60.78,
+      "stay 21-40 -> 41-60 (%)": 51.19,
+      "random halves, step 2 (%)": 60.52
+    },
+    {
+      "k": 5,
+      "stay 1-20 -> 21-40 (%)": 41.81,
+      "random halves (%)": 53.75,
+      "stay 21-40 -> 41-60 (%)": 44.34,
+      "random halves, step 2 (%)": 54.41
+    },
+    {
+      "k": 6,
+      "stay 1-20 -> 21-40 (%)": 37.34,
+      "random halves (%)": 49.92,
+      "stay 21-40 -> 41-60 (%)": 39.52,
+      "random halves, step 2 (%)": 50.21
+    },
+    {
+      "k": 8,
+      "stay 1-20 -> 21-40 (%)": 30.57,
+      "random halves (%)": 42.49,
+      "stay 21-40 -> 41-60 (%)": 33.05,
+      "random halves, step 2 (%)": 43.39
+    }
+  ]
+}
